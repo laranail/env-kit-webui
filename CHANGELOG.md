@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`composer test` and `composer analyse`, and `composer lint` now runs both Pint and PHPStan.**
+  CI already ran `laranail-pint --test`, `phpstan analyse` and `pest` as three direct binary calls,
+  but only Pint was reachable through a script — so `composer lint` passed locally while saying
+  nothing about static analysis, and there was no way to run the suite through Composer at all. The
+  local gates now match what CI runs. PHPStan was already clean when wired in (`[OK] No errors`),
+  and the suite is 77 passed / 1 skipped.
+- **`docs/getting-started.md`, `docs/architecture.md` and `docs/release.md`**, three of the four
+  pages the docs standard requires as a minimum. Getting started leads with the fact that the panel
+  ships off and answers 404 rather than 403, and that `gate` ships as `null` so the ability is the
+  host's to name and define.
+- **The README's `Documentation` section is now grouped `### Guides` / `### Reference` lists**, as
+  the laranail standard requires, in place of a single hosted-docs link.
+
 - `Support\RegisteredNames`, holding the vendor-scoped route-name prefix and limiter name, and
   `tests/Feature/NamingConventionTest.php`, which reads the live router, `RateLimiter`, Artisan
   kernel and middleware-alias map and fails on any bare route name, limiter, command or alias this
@@ -67,6 +80,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `E_USER_DEPRECATED`. Earliest removal: the next minor after 0.1.
 
 ### Fixed
+
+- **`docs/installation.md` described a Composer layout this package does not use.** It said
+  `composer.json` declares a `path` repository to `../headless`; it declares **VCS** repositories
+  for `laranail/env-kit`, `laranail/console` and `laranail/package-tools` and switches Packagist off
+  for `laranail/*`. The page now shows the real block, gives the `composer config` line for working
+  against a local checkout, and warns that a moved `v0.1.0` can be served from the Composer cache.
+- **Two measurements in the new pages corrected against the source rather than against notes.** The
+  response headers are **four** (`X-Frame-Options`, `Content-Security-Policy`,
+  `X-Content-Type-Options`, `X-Robots-Tag`), not six; and the default route prefix is
+  `api/v1/env-kit`, not `env-kit`.
 
 - The deprecated-name warnings fired on every resolution, so a page with N links to a bare
   `env-kit.*` route name logged N lines per request, and the bare `env-kit` limiter logged once per
