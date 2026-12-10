@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\ServiceProvider;
 use Simtabi\Laranail\EnvKit\WebUI\Tests\TestCase;
 use Simtabi\Laranail\EnvKit\WebUI\Support\PanelAccess;
 use Simtabi\Laranail\Package\Tools\Testing\TestCredentials;
@@ -111,4 +112,22 @@ it('honours a configured shared-secret token', function (): void {
     }
 
     expect($passed)->toBeFalse('a configured token was not enforced; the gate read nothing and passed the request through');
+});
+
+it('registers the publish tag the docs tell people to run', function (): void {
+    // docs/installation.md, docs/configuration.md and the README all print this
+    // tag. A tag that is not registered publishes NOTHING and reports success,
+    // so the command in the docs has to be asserted, not assumed.
+    $tag = 'laranail::env-kit-webui-config';
+
+    $paths = ServiceProvider::pathsToPublish(null, $tag);
+
+    expect($paths)->not->toBeEmpty()
+        ->and(array_keys($paths))->toContain(dirname(__DIR__, 2) . '/config/env-kit-webui.php');
+
+    // The destination is the namespaced path the package reads from.
+    expect(array_values($paths)[0])->toEndWith('config/laranail/env-kit-webui.php');
+
+    // Control: the probe can report an absent tag, so the assertion above means something.
+    expect(ServiceProvider::pathsToPublish(null, 'laranail::zzqq-not-a-tag'))->toBeEmpty();
 });
