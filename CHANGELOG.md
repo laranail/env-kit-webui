@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The Livewire panel is now an editable surface rather than an edit-one-value one.** It gained a
+  key filter, key creation, deletion behind a confirmation, per-key secret reveal where the config
+  permits it, and backup browse and restore. Every one of them drives the headless engine, so each
+  inherits its atomic write, its guards and its audit entry.
+- **`docs/configuration.md`** — every config key, its shipped default, and what each lock refuses,
+  read off the config file and the middleware rather than off its comments.
+- **A guard for the publish tag the docs print.** `laranail::env-kit-webui-config` was asserted
+  nowhere, and a tag that is not registered publishes nothing while reporting success. The test
+  drives a control tag that cannot exist, so a passing assertion means something.
+
 - **`composer test` and `composer analyse`, and `composer lint` now runs both Pint and PHPStan.**
   CI already ran `laranail-pint --test`, `phpstan analyse` and `pest` as three direct binary calls,
   but only Pint was reachable through a script — so `composer lint` passed locally while saying
@@ -33,6 +43,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the Filament slug, with their deprecated predecessors.
 
 ### Changed
+
+- **The panel masks a secret even when `reveal_secrets` is on, and reveals one key at a time.**
+  Previously that setting printed every secret in the list at once. The setting still decides
+  whether unmasking is possible at all — with it off there is no reveal control, not a disabled one —
+  but an open panel no longer hands over every credential in one glance. This is a behaviour change
+  to the Livewire panel only; the API is untouched.
+- **The key filter matches keys and never values**, so the box cannot be used to confirm a masked
+  secret one guess at a time. There is a test that fails if it ever matches a value.
+- Delete and restore are two-step, and act only on the exact key or backup that was confirmed, so a
+  stale or forged click cannot remove a different one.
 
 - **Test credentials are generated at run time.** Secrets and tokens in the tests come from
   `TestCredentials` instead of literals, which secret scanning reported as leaks. A guard test
@@ -80,6 +100,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `E_USER_DEPRECATED`. Earliest removal: the next minor after 0.1.
 
 ### Fixed
+
+- **`docs/getting-started.md` conflated the two route groups.** `prefix`/`middleware` configure the
+  JSON API and `web_prefix`/`web_middleware` configure the HTML panel; the example mixed the API
+  prefix with the panel's middleware, which would have left the panel on its defaults.
+- Two statements written for the previous release became false with this one and are corrected:
+  getting-started said the panel "edits one existing value" and that adding and deleting from a
+  rendered UI "is not implemented", and architecture said no surface could add or delete from a
+  rendered UI.
 
 - **`docs/installation.md` described a Composer layout this package does not use.** It said
   `composer.json` declares a `path` repository to `../headless`; it declares **VCS** repositories

@@ -29,8 +29,13 @@ package defines no ability for you, so the name is yours to choose and yours to 
 
 ```php
 // config/laranail/env-kit-webui.php
-'gate'  => 'env-kit.view',                       // any ability name you like
-'route' => ['prefix' => 'api/v1/env-kit', 'middleware' => ['web', 'auth']],
+'gate'  => 'env-kit.view',   // any ability name you like
+'route' => [
+    'prefix'         => 'api/v1/env-kit',   // the JSON API
+    'middleware'     => ['api', 'auth:sanctum'],
+    'web_prefix'     => 'env-kit',          // the HTML panel, a separate group
+    'web_middleware' => ['web', 'auth'],
+],
 ```
 
 ```php
@@ -38,8 +43,11 @@ package defines no ability for you, so the name is yours to choose and yours to 
 Gate::define('env-kit.view', fn ($user) => $user->isPlatformOwner());
 ```
 
-`api/v1/env-kit` is the shipped default prefix; change it if you would rather the panel did not sit
-under your API namespace.
+The API and the panel are **two route groups with two prefixes and two middleware stacks**, which is
+easy to miss: `prefix`/`middleware` configure the JSON API, and `web_prefix`/`web_middleware`
+configure the HTML panel. Setting only the first leaves the panel on its own defaults.
+
+Every key is described in [Configuration](configuration.md).
 
 ## What it serves
 
@@ -54,8 +62,14 @@ One HTML panel and five JSON endpoints:
 | `PUT` / `PATCH` | `keys/{key}` | `…keys.update` |
 | `DELETE` | `keys/{key}` | `…keys.destroy` |
 
-The HTML panel is **read-only**; writes go through the JSON endpoints, and the bundled Livewire
-panel edits one existing value. Adding and deleting keys from a rendered UI is not implemented.
+The HTML panel is **read-only** — writes there go through the JSON endpoints. The bundled Livewire
+panel is the editable surface: filter by key, edit a value, create a key, delete one behind a
+confirmation, reveal a secret where the config permits it, and browse and restore a backup.
+
+Every one of those drives the engine, so each inherits its atomic write, its guards and its audit
+entry. The panel holds no copy of the key policy: it offers the control for every key and shows the
+engine's refusal inline, because a second copy of "which keys are writable" is one that can
+disagree with the copy that decides.
 
 ## The gates in front of it
 

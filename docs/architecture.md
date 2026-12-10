@@ -16,14 +16,15 @@ so the host application must already serve the framework those classes belong to
 
 | Surface | What it is |
 |---|---|
-| JSON API | Five endpoints over `EnvController`, the only writable surface |
+| JSON API | Five endpoints over `EnvController` |
 | HTML panel | One read-only page over `PanelController` |
-| Livewire panel | `EnvKitPanelComponent`, edits one existing value |
+| Livewire panel | `EnvKitPanelComponent`: filter, edit, create, delete, reveal, backups |
 | Filament page | A wrapper around the Livewire panel |
 | Nova tool | A sidebar link |
 
 All of them resolve the same bound `EnvKit` instance, so a protection configured once holds on every
-surface. None of them can add or delete a key from a rendered UI; that is the JSON API's job.
+surface. The Livewire panel is the editable rendered surface; the HTML panel stays read-only on
+purpose, so a GET can never mutate.
 
 ## Why access control is prepended, not appended
 

@@ -62,6 +62,7 @@ The hosted docs live at <https://opensource.simtabi.com/documentation/laranail/e
 
 - [Installation](docs/installation.md) — requirements, the Composer repositories, the publish tag, every config key and the gates.
 - [Getting started](docs/getting-started.md) — why it ships off and answers 404, switching it on for one environment, and what it serves.
+- [Configuration](docs/configuration.md) — every key, its default, and what each lock refuses.
 - [Security](docs/security.md) — every layer in order, and what each one refuses.
 - [Architecture](docs/architecture.md) — how the surfaces compose, and what this package deliberately does not hold.
 - [Release](docs/release.md) — the single moving tag, the Composer cache that hides a tag move, and the gates.
