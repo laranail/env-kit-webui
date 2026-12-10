@@ -56,12 +56,26 @@ The full walkthrough is in [JSON API](docs/api.md); everything else is in the [d
 
 ## <a name="documentation"></a>Documentation
 
-Full documentation is at **[opensource.simtabi.com/documentation/laranail/env-kit-webui](https://opensource.simtabi.com/documentation/laranail/env-kit-webui/)** — what you get, enabling + auth-gating, the JSON API, the HTML panel + themes, and configuration.
+The hosted docs live at <https://opensource.simtabi.com/documentation/laranail/env-kit-webui/>.
+
+### Guides
+
+- [Installation](docs/installation.md) — requirements, the Composer repositories, the publish tag, every config key and the gates.
+- [Getting started](docs/getting-started.md) — why it ships off and answers 404, switching it on for one environment, and what it serves.
+- [Security](docs/security.md) — every layer in order, and what each one refuses.
+- [Architecture](docs/architecture.md) — how the surfaces compose, and what this package deliberately does not hold.
+- [Release](docs/release.md) — the single moving tag, the Composer cache that hides a tag move, and the gates.
+
+### Reference
+
+- [API](docs/api.md) — request and response shapes for all five JSON endpoints.
+- [Themes](docs/themes.md) — the bundled adapters and the CSS the host must already serve.
 
 ## Contributing & security
 
-Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities per
-[SECURITY.md](SECURITY.md) (opensource@simtabi.com); participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md); general questions go to
+opensource@simtabi.com. Report vulnerabilities per [SECURITY.md](SECURITY.md)
+(security@simtabi.com); participation follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

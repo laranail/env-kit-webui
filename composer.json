@@ -110,11 +110,14 @@
         }
     ],
     "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse",
+        "lint": [
+            "@pint",
+            "@analyse"
+        ],
         "pint": "@php vendor/bin/laranail-pint --test",
         "pint-fix": "@php vendor/bin/laranail-pint --parallel",
-        "format": "@pint-fix",
-        "lint": [
-            "@pint"
-        ]
+        "format": "@pint-fix"
     }
 }
