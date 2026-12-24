@@ -91,7 +91,7 @@ gate (`APP_KEY` / `*_TOKEN` already match the defaults).
 ## Reporting
 
 Found an issue? See [SECURITY.md](../SECURITY.md) — report privately to
-`opensource@simtabi.com`, never via a public issue.
+`security@simtabi.com`, never via a public issue.
 
 ---
 
