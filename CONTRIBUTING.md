@@ -52,4 +52,4 @@ vendor/bin/pint              # code style
 ## Reporting security issues
 
 Do not file public issues for vulnerabilities. See [SECURITY.md](SECURITY.md)
-and email `opensource@simtabi.com`.
+and email `security@simtabi.com`.
